@@ -1,0 +1,66 @@
+# npm init -y 
+# env ka folder bahar banan hai jismain sara PORT URL waghaira honga
+# aik public ka folder banan hai aur usmain banana hai temp ka folder aur usmain .gitkeep aur usa empty cor daina hai 
+
+# aik src ka folder banna hai usmain 3 files banani hain aik app.js index.js aur constants.js
+# app.js main likhain ga hum express ka code 
+# index.js main likhain ga hum main code
+# constants.js main rakhian ga hum sara constants
+
+# phir hum banain ga folders aik controllers ka aik utils ka aik middleware ka aik db ka aur aik routes ka 
+
+# npm i -D prettier
+# npm i -D nodemon
+# npm i express mongoose dotenv
+
+# phir .gitignore ki file banao aur usmain jo likhna hai woh generate hoga 
+# https://mrkandreev.name/snippets/gitignore-generator
+# yahan sa aur choose kar laina ya likh daina Node 
+
+# phir jao aur banao src main .prettierrc aur yeh code daldo 
+# {
+#     "singleQuote":false,
+#     "bracketSpacing":true,
+#     "tabWidth":2,
+#     "trailingComma":"es5",
+#     "semi":true
+# }
+
+# phir src main hi banao .prettierignore usmain yeh likho 
+# *.env
+# .env.
+# env.*
+
+# ab jao .env main aur wahan par MONGODB_URI aur PORT const kar ka likho aur end sa /hata daina
+#phir jao constants main aur ja kar db ka naam define karo
+# phir jao index.js main jo ka db ka andar hogu usmain ja ka yeh code paste karo 
+# import mongoose from "mongoose";
+# import { DB_NAME } from "../constants.js";
+
+# //koi bhi error aa sakta hai isi liya usko handle karna k liya try catch ka use kiya hai 
+# //hamain fast kaam karana hai isi liya async await ka use kiya hai 
+
+# const connectDB=async()=>{
+#     try{
+#         const connectionInstance=await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
+#         console.log(`\n MongoDB connected !! DB HOST : ${connectionInstance.connection.host}`);
+#     }
+#     catch(error){
+#         console.log('Error : ',error);
+#         process.exit(1)//yeh node js sa hota hai isa aur parhna hai
+#     }
+# }
+
+# export default connectDB
+
+# phir jao index.js amin aur wahan ja ka code paste karo 
+# import connectDB from "./db/index.js";
+# import dotenv from "dotenv"
+
+# dotenv.config({
+#     path:'./env'
+# })
+# connectDB()
+
+# npm i cookie-parser cors 
+
